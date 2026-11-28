@@ -36,9 +36,9 @@ spec:
           resources:
             requests:
               cpu: "100m"
-              memory: "128Mi"
+              memory: "256Mi"
             limits:
-              memory: "512Mi"
+              memory: "1024Mi"
           volumeMounts:
             - name: silverbullet-data
               mountPath: /data
