@@ -23,7 +23,7 @@ spec:
             runAsGroup: 1000
           containers:
             - name: backup
-              image: alpine:3.24.4
+              image: alpine:3.25.0
               imagePullPolicy: IfNotPresent
               securityContext:
                 allowPrivilegeEscalation: false
