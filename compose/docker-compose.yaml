@@ -35,7 +35,7 @@ services:
       - proxy
 
   adguard:
-    image: adguard/adguardhome:v1.0.1
+    image: adguard/adguardhome:v1.0.2
     container_name: adguard
     restart: always
     ports:
