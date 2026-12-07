@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: dnsproxy
-          image: adguard/dnsproxy:v0.86.0
+          image: adguard/dnsproxy:v0.87.1
           imagePullPolicy: IfNotPresent
           args:
             - --listen=0.0.0.0
