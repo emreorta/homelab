@@ -56,7 +56,7 @@ spec:
           containers:
             main:
               image:
-                repository: docker.io/valkey/valkey
+                repository: valkey/valkey
                 tag: 9.2.2-alpine
                 pullPolicy: IfNotPresent
       persistence:
