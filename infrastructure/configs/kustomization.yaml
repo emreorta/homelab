@@ -5,5 +5,4 @@ resources:
   - metallb
   - traefik
   - intel-device-plugins
-  # - kyverno
   - frpc
