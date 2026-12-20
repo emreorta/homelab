@@ -19,15 +19,13 @@ spec:
         kubernetes.io/hostname: k3s-controlplane
       containers:
         - name: postgres
-          image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
+          image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
           env:
             - name: PGDATA
               value: /var/lib/postgresql/data/pgdata/19
-            - name: PGDATAOLD
-              value: /var/lib/postgresql/data/pgdata
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
