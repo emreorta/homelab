@@ -25,6 +25,8 @@ spec:
             - containerPort: 5432
           env:
             - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata/19
+            - name: PGDATAOLD
               value: /var/lib/postgresql/data/pgdata
             - name: POSTGRES_USER
               valueFrom:
