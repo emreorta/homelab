@@ -82,6 +82,13 @@ spec:
                 limits:
                   memory: "3Gi"
                   gpu.intel.com/i915: 1
+      persistence:
+        cache:
+          enabled: true
+          size: 1Gi
+          type: persistentVolumeClaim
+          accessMode: ReadWriteOnce
+          storageClass: local-path
       service:
         main:
           controller: main
