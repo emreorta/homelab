@@ -1,0 +1,16 @@
+match_type: doublestar
+include:
+  - "**/*.yaml"
+  - "**/*.yml"
+  - ".github/**/*.yaml"
+  - ".github/**/*.yml"
+  - ".*.yaml"
+  - ".*.yml"
+exclude:
+  - "**/secrets.yaml"
+  - "**/gotk-components.yaml"
+  - "**/gotk-sync.yaml"
+  - "apps/authelia/configuration.yaml"
+formatter:
+  type: basic
+  retain_line_breaks: true

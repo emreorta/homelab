@@ -1,0 +1,17 @@
+extends: default
+ignore: |
+  gotk-components.yaml
+  gotk-sync.yaml
+  secrets.yaml
+  apps/authelia/configuration.yaml
+rules:
+  comments:
+    min-spaces-from-content: 1
+  document-start: disable
+  truthy:
+    check-keys: false
+  line-length:
+    max: 160
+  indentation:
+    spaces: 2
+    indent-sequences: true
