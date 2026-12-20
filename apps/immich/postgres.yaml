@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: k3s-controlplane
       containers:
         - name: postgres
-          image: ghcr.io/tensorchord/vchord-postgres:pg18-v1.1.1
+          image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
