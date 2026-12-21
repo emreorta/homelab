@@ -21,7 +21,7 @@ spec:
         runAsGroup: 65532
         fsGroup: 65532
       nodeSelector:
-        kubernetes.io/hostname: k3s-controlplane
+        kubernetes.io/hostname: simit
       containers:
         - name: obscura
           image: norishapp/obscura:0.2.7-norish.1

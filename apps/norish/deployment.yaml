@@ -24,7 +24,7 @@ spec:
         runAsGroup: 1000
         fsGroup: 1000
       nodeSelector:
-        kubernetes.io/hostname: k3s-controlplane
+        kubernetes.io/hostname: simit
       initContainers:
         - name: wait-for-db
           image: postgres:19.0

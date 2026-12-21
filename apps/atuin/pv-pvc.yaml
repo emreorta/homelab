@@ -21,7 +21,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - k3s-3
+                - schnecke
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

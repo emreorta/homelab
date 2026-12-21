@@ -24,7 +24,7 @@ spec:
         fsGroup: 1000
       enableServiceLinks: false
       nodeSelector:
-        kubernetes.io/hostname: k3s-2
+        kubernetes.io/hostname: cuernito
       containers:
         - name: authelia
           image: authelia/authelia:4.39.28

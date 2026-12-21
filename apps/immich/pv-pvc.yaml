@@ -22,7 +22,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - k3s-controlplane
+                - simit
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -60,7 +60,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - k3s-controlplane
+                - simit
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

@@ -24,7 +24,7 @@ spec:
         runAsGroup: 1000
         fsGroup: 1000
       nodeSelector:
-        kubernetes.io/hostname: k3s-2
+        kubernetes.io/hostname: cuernito
       terminationGracePeriodSeconds: 60
       initContainers:
         - name: wait-for-db

@@ -130,7 +130,7 @@ jobs:
       - name: Check SOPS encryption
         run: |
           key="$(grep -oP '^ *age: \Kage1\S+' .sops.yaml)"
-          git ls-files | grep -E '(^|/)secrets\.yaml$' | while read -r f; do
+          git ls-files | grep -E '(^|/)secrets\.yaml$|^nix/secrets/[^/]+\.yaml$' | while read -r f; do
             status="$(sops filestatus "$f")" || { echo "cannot read SOPS metadata: $f"; exit 1; }
             grep -q '"encrypted":true' <<< "$status" || { echo "not SOPS-encrypted: $f"; exit 1; }
             grep -q "recipient: $key" "$f" || { echo "encrypted to a wrong age recipient: $f"; exit 1; }
@@ -149,3 +149,15 @@ jobs:
         run: |
           sed 's/=.*/=dummy/; s|^CADDY_CERTS_PATH=.*|CADDY_CERTS_PATH=/tmp/dummy|' .env.example > "$RUNNER_TEMP/dummy.env"
           docker compose --env-file "$RUNNER_TEMP/dummy.env" config --quiet
+  nix:
+    name: Validate NixOS flake
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+
+      - name: Validate NixOS flake
+        run: nix flake check --no-build ./nix
