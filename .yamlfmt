@@ -11,6 +11,7 @@ exclude:
   - "**/gotk-components.yaml"
   - "**/gotk-sync.yaml"
   - "apps/authelia/configuration.yaml"
+  - "nix/secrets/**"
 formatter:
   type: basic
   retain_line_breaks: true

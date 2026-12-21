@@ -16,7 +16,7 @@ spec:
         spec:
           restartPolicy: OnFailure
           nodeSelector:
-            kubernetes.io/hostname: k3s-2
+            kubernetes.io/hostname: cuernito
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000

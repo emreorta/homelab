@@ -21,7 +21,7 @@ spec:
         runAsGroup: 999
         fsGroup: 999
       nodeSelector:
-        kubernetes.io/hostname: k3s-controlplane
+        kubernetes.io/hostname: simit
       containers:
         - name: postgres
           image: postgres:19.0

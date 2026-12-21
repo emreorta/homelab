@@ -23,7 +23,7 @@ spec:
         runAsUser: 1000
         fsGroup: 1000
       nodeSelector:
-        kubernetes.io/hostname: k3s-2
+        kubernetes.io/hostname: cuernito
       containers:
         - name: silverbullet
           image: ghcr.io/silverbulletmd/silverbullet:3.0.1

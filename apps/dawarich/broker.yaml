@@ -16,7 +16,7 @@ spec:
         app: dawarich-broker
     spec:
       nodeSelector:
-        kubernetes.io/hostname: k3s-2
+        kubernetes.io/hostname: cuernito
       containers:
         - name: valkey
           image: valkey/valkey:9.2.2-alpine

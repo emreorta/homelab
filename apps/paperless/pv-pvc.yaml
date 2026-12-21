@@ -21,7 +21,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - k3s-2
+                - cuernito
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -59,7 +59,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - k3s-2
+                - cuernito
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -97,7 +97,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - k3s-2
+                - cuernito
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -135,7 +135,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - k3s-2
+                - cuernito
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -173,7 +173,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - k3s-2
+                - cuernito
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -211,7 +211,7 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - k3s-2
+                - cuernito
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

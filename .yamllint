@@ -4,6 +4,7 @@ ignore: |
   gotk-sync.yaml
   secrets.yaml
   apps/authelia/configuration.yaml
+  nix/secrets/
 rules:
   comments:
     min-spaces-from-content: 1

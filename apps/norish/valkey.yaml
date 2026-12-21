@@ -21,7 +21,7 @@ spec:
         runAsGroup: 1000
         fsGroup: 1000
       nodeSelector:
-        kubernetes.io/hostname: k3s-controlplane
+        kubernetes.io/hostname: simit
       containers:
         - name: valkey
           image: valkey/valkey:9.2.2-alpine

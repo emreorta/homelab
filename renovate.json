@@ -21,6 +21,9 @@
       "/(^|/)helm-repositories\\.ya?ml$/"
     ]
   },
+  "nix": {
+    "enabled": true
+  },
   "reviewers": [
     "emreorta"
   ],

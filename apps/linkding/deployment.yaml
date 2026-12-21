@@ -19,7 +19,7 @@ spec:
         app: linkding
     spec:
       nodeSelector:
-        kubernetes.io/hostname: k3s-2
+        kubernetes.io/hostname: cuernito
       containers:
         - name: linkding
           image: sissbruecker/linkding:1.47.0-alpine

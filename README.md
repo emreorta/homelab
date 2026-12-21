@@ -22,6 +22,7 @@ compose/                   VPS Docker Compose stack
 infrastructure/
   controllers/             Helm releases and repos
   configs/                 Certs, middleware, policies, etc.
+nix/                       NixOS hosts and Incus guests
 ```
 
 Flux reconciles in order: `controllers` -> `configs` -> `apps`.
@@ -66,6 +67,13 @@ kubectl create configmap cluster-settings -n flux-system \
 ```
 
 Flux reconciles everything automatically after this.
+
+### Hosts and guests
+
+The hosts run NixOS with Incus and the k3s nodes and `utility` are Incus VMs.
+They are all built from the `nix/` flake. Guest images are built and imported with
+`nix/mkimage.sh`. After the first boot, hosts and guests rebuild themselves with
+`nixos-rebuild switch --flake github:<owner>/homelab?dir=nix#<name>`.
 
 ### Editing secrets
 

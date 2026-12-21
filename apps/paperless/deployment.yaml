@@ -19,7 +19,7 @@ spec:
       # and handles it internally properly
       enableServiceLinks: false
       nodeSelector:
-        kubernetes.io/hostname: k3s-2
+        kubernetes.io/hostname: cuernito
       initContainers:
         - name: wait-for-db
           image: postgres:19.0

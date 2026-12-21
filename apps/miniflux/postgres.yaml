@@ -16,7 +16,7 @@ spec:
         app: miniflux-postgres
     spec:
       nodeSelector:
-        kubernetes.io/hostname: k3s-2
+        kubernetes.io/hostname: cuernito
       containers:
         - name: postgres
           image: postgres:19.0
