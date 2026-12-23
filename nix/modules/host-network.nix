@@ -20,6 +20,15 @@ in
     networking.useNetworkd = true;
     systemd.network.enable = true;
 
+    # useful tools for debugging when things go wrong
+    environment.systemPackages = with pkgs; [
+      dnsutils
+      ethtool
+      nvme-cli
+      pciutils
+      smartmontools
+    ];
+
     systemd.network = {
       netdevs."20-br0".netdevConfig = {
         Name = "br0";
