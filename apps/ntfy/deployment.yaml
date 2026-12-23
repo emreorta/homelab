@@ -21,7 +21,7 @@ spec:
         kubernetes.io/hostname: schnecke
       containers:
         - name: ntfy
-          image: binwiederhier/ntfy:v2.38
+          image: binwiederhier/ntfy:v2.39
           imagePullPolicy: IfNotPresent
           args: ["serve", "--config", "/etc/ntfy/server.yml"]
           resources:
