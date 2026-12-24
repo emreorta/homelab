@@ -10,6 +10,8 @@
 (common) {
     tls {
         dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+        protocols tls1.3
+        curves x25519mlkem768
     }
     crowdsec
     log {
