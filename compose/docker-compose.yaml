@@ -23,7 +23,7 @@ services:
         condition: service_healthy
 
   frps:
-    image: fatedier/frps:v0.72.1
+    image: fatedier/frps:v0.73.0
     container_name: frps
     restart: always
     command: ["-c", "/etc/frp/frps.toml"]
