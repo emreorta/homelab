@@ -1,0 +1,51 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: trek
+  namespace: trek
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: trek
+      version: "5.3.1"
+      sourceRef:
+        kind: HelmRepository
+        name: trek
+        namespace: flux-system
+  values:
+    env:
+      TZ: Europe/Berlin
+      ALLOWED_ORIGINS: "https://trek.${DOMAIN}"
+      APP_URL: "https://trek.${DOMAIN}"
+      FORCE_HTTPS: "true"
+      TRUST_PROXY: "1"
+      OIDC_ISSUER: "https://auth.${DOMAIN}"
+      OIDC_CLIENT_ID: "trek"
+      OIDC_DISPLAY_NAME: "Authelia"
+    existingSecret: trek-secret
+    persistence:
+      data:
+        existingClaim: trek-data-pvc
+      uploads:
+        existingClaim: trek-uploads-pvc
+    podSecurityContext:
+      fsGroup: 1000
+      fsGroupChangePolicy: null
+      runAsUser: 1000
+      runAsGroup: 1000
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 1000m
+        memory: 1Gi
