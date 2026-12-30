@@ -11,6 +11,7 @@ resources:
   - dozzle
   - immich
   - it-tools
+  - kavita
   - linkding
   - lldap
   - miniflux
