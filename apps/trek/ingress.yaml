@@ -1,0 +1,18 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: trek
+  namespace: traefik
+spec:
+  entryPoints:
+    - frp
+  routes:
+    - match: Host(`trek.${DOMAIN}`)
+      kind: Rule
+      middlewares:
+        - name: frp-headers
+          namespace: traefik
+      services:
+        - name: trek
+          port: 3000
+          namespace: trek
