@@ -44,6 +44,7 @@ in
       Group = "users";
       WorkingDirectory = workspace;
       EnvironmentFile = config.sops.templates."opencode.env".path;
+      ExecStartPre = "${opencode}/bin/opencode service set disabled true";
       ExecStart = "${opencode}/bin/opencode serve --hostname 127.0.0.1 --port 4096";
       Restart = "on-failure";
       RestartSec = 5;
