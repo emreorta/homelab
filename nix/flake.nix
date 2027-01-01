@@ -4,6 +4,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
+    nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,6 +21,7 @@
     {
       self,
       nixpkgs,
+      nixpkgsUnstable,
       disko,
       sops-nix,
       ...
@@ -133,6 +136,14 @@
         utility = mkGuest [
           ./guests/utility.nix
           ./modules/restic-data.nix
+          ./modules/opencode.nix
+          {
+            nixpkgs.overlays = [
+              (_final: _prev: {
+                opencode = nixpkgsUnstable.legacyPackages.${system}.opencode;
+              })
+            ];
+          }
         ];
       };
     };
